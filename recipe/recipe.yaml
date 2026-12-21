@@ -3,14 +3,14 @@ schema_version: 1
 
 context:
   version: "6.3.0"
-  python_check_max: "3.14"
+  python_check_max: "3.15"
 
 package:
   name: sphinx-click
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/s/sphinx-click/sphinx_click-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/s/sphinx-click/sphinx_click-${{ version }}.tar.gz
   sha256: 2bff8b793c9ffd65609409e15a65f1f019caf02ad160ebe8837b1fa4e1bc1bc0
 
 build:
@@ -20,7 +20,7 @@ build:
     env:
       SETUPTOOLS_SCM_PRETEND_VERSION: ${{ version }}
     content:
-      - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+      - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check --check-build-dependencies
 
 requirements:
   host:
@@ -35,6 +35,11 @@ requirements:
     - sphinx >=4.0
 
 tests:
+  - package_contents:
+      strict: true
+      site_packages:
+        - sphinx_click/**
+        - sphinx_click-${{ version }}.dist-info/**
   - python:
       imports: sphinx_click
       pip_check: true
