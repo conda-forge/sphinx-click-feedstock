@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "6.2.0"
+  version: "6.3.0"
   python_check_max: "3.14"
 
 package:
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/s/sphinx-click/sphinx_click-${{ version }}.tar.gz
-  sha256: fc78b4154a4e5159462e36de55b8643747da6cda86b3b52a8bb62289e603776c
+  sha256: 2bff8b793c9ffd65609409e15a65f1f019caf02ad160ebe8837b1fa4e1bc1bc0
 
 build:
   number: 0
